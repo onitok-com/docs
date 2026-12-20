@@ -8,3 +8,6 @@
 - https://docs.onitok.com/cli/ — onitok CLI (init, doctor, tenant, cert export, line)
 - https://docs.onitok.com/standards/ — Adopted wellmanifest/* standards mapping
 - https://onitok.com/ — Public B2B commercial offer & legal pages
+- https://user.onitok.com/ — PersonAuth customer portal & B2B orders
+- https://pay.onitok.com/ — Geo-routed payment portal (pay-onitok-com)
+- https://get.onitok.com/ — Authenticated .deb infrastructure download portal

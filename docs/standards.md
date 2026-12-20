@@ -11,4 +11,5 @@ Ekosystem `@onitok-com` wdraża 8 normatywnych standardów `wellmanifest/*`:
 | `authority-lifecycle` | `local-box` | Dzierżawy `scope://`, brak eskalacji uprawnień przez agenta |
 | `data-plane` | `local-box` | `sqlite-embedded-es-v1`, `low-ram-v1`, Redis wyłączony domyślnie |
 | `data-gateway` | `local-box`, `cli` | Format `data-plane.line/v1`, odrzucanie nieznanych operacji (`GW-UNSUPPORTED-001`) |
-| `project-ssot` | wszystkie 6 repo | Kanoniczny JSON AST (`wellmanifest.project-ssot/v1`), README jako projekcja |
+| `hostguard` | `local-box`, `cli`, `get` | Limity `low-ram-v1`, polityka `wellmanifest.hostguard/policy/v1`, `systemd-oomd` |
+| `project-ssot` | wszystkie repo | Kanoniczny JSON AST (`wellmanifest.project-ssot/v1`), README jako projekcja |
