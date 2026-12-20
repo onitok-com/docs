@@ -12,10 +12,10 @@ REMOTE_DIR="${REMOTE_DIR:-/var/www/vhosts/onitok.com/docs.onitok.com}"
 REMOTE_OWNER="${REMOTE_OWNER:-onitok.com_iph20yrpw5o:psacln}"
 
 echo "=== Syncing site/ -> ${PLESK_HOST}:${REMOTE_DIR}/ ==="
-rsync -avz --delete "${ROOT_DIR}/site/" "${PLESK_HOST}:${REMOTE_DIR}/"
+rsync -rlvz --no-owner --no-group --omit-dir-times --delete "${ROOT_DIR}/site/" "${PLESK_HOST}:${REMOTE_DIR}/"
 
 echo "=== Enforcing Plesk vhost ownership (${REMOTE_OWNER}) and permissions ==="
-ssh -o BatchMode=yes "${PLESK_HOST}" "chown -R ${REMOTE_OWNER} ${REMOTE_DIR}/* && find ${REMOTE_DIR} -type f -exec chmod 644 {} + && find ${REMOTE_DIR} -mindepth 1 -type d -exec chmod 755 {} +"
+ssh -o BatchMode=yes "${PLESK_HOST}" "chown onitok.com_iph20yrpw5o:psaserv ${REMOTE_DIR} && chmod 750 ${REMOTE_DIR} && chown -R ${REMOTE_OWNER} ${REMOTE_DIR}/* && find ${REMOTE_DIR} -type f -exec chmod 644 {} + && find ${REMOTE_DIR} -mindepth 1 -type d -exec chmod 755 {} +"
 
 echo "=== Live HTTPS verification (https://docs.onitok.com/) ==="
 curl -sfI https://docs.onitok.com/ | head -n 6
