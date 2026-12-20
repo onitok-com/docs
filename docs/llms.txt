@@ -1,0 +1,10 @@
+# Onitok Docs (https://docs.onitok.com/)
+> Lokalna infrastruktura Zero-Trust dla autonomicznych agentów AI (PersonAuth + Lockerless + SubAuth).
+
+- https://docs.onitok.com/quickstart/ — 15-minute setup behind corporate router
+- https://docs.onitok.com/dns-routers/ — MikroTik, UniFi, Windows AD DNS, .internal vs .local, AAAA NOERROR
+- https://docs.onitok.com/tls-ca/ — Let's Encrypt DNS-01 and Local CA cross-OS installation
+- https://docs.onitok.com/ingress-ports/ — Port 443 vs 8443 OIDC issuer propagation
+- https://docs.onitok.com/cli/ — onitok CLI (init, doctor, tenant, cert export, line)
+- https://docs.onitok.com/standards/ — Adopted wellmanifest/* standards mapping
+- https://onitok.com/ — Public B2B commercial offer & legal pages

@@ -1,0 +1,75 @@
+{
+  "schema": "wellmanifest.project-ssot/v1",
+  "id": "onitok-com.docs",
+  "name": "Onitok IT Admin & Integrator Documentation",
+  "version": "0.1.0",
+  "purpose": "Publish strict MkDocs technical guides (DNS, TLS/CA, ingress ports, CLI, standards) to https://docs.onitok.com/.",
+  "placement": {
+    "home": "subactor",
+    "shape": "runtime_service",
+    "runtimeOwner": "subactor",
+    "adopt": [
+      "wellmanifest/docs",
+      "wellmanifest/plesk",
+      "wellmanifest/project-ssot",
+      "wellmanifest/new-project"
+    ]
+  },
+  "owners": [
+    {
+      "kind": "repository",
+      "id": "github:onitok-com/docs"
+    }
+  ],
+  "policy": {
+    "kind": "project_policy",
+    "descriptionIsProjection": true,
+    "readmeAuthority": "generated_from_document",
+    "unknownPolicy": "reject",
+    "effectModel": "propose-only",
+    "analyzerTreatAsDebtUntilInterview": false,
+    "adoptDoesNotImplyHome": true,
+    "forbid": [
+      "treat_readme_as_authority",
+      "treat_analyzer_as_debt",
+      "infer_home_from_adopt",
+      "runtime_service_in_wellmanifest",
+      "crawl_live_repository",
+      "copy_adopted_standard"
+    ],
+    "actions": [
+      { "do": "use_document_as_ssot" },
+      { "do": "map_adopted_standard" },
+      { "do": "record_evidence_digest" }
+    ]
+  },
+  "adopted": [
+    { "standard": "wellmanifest.docs", "relation": "maps-to" },
+    { "standard": "wellmanifest.plesk", "relation": "maps-to" },
+    { "standard": "wellmanifest.project-ssot", "relation": "maps-to" },
+    { "standard": "wellmanifest.new-project", "relation": "maps-to" }
+  ],
+  "evidence": [
+    {
+      "id": "docs-index",
+      "kind": "docs",
+      "path": "docs/README.md",
+      "precedence": 50,
+      "role": "authority"
+    },
+    {
+      "id": "governance",
+      "kind": "governance-manifest",
+      "path": ".governance/manifest.json",
+      "precedence": 80,
+      "role": "authority"
+    }
+  ],
+  "relations": [],
+  "packaging": {
+    "kind": "other",
+    "path": "mkdocs.yml"
+  },
+  "questions": [],
+  "conflicts": []
+}

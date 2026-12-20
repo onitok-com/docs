@@ -1,0 +1,47 @@
+site_name: Onitok Docs
+site_url: https://docs.onitok.com/
+site_description: Dokumentacja wdrożeniowa Onitok Local Box — tożsamość Zero-Trust, kustodia sekretów i brama MCP za routerem firmy
+site_author: Onitok
+repo_url: https://github.com/onitok-com/docs
+repo_name: onitok-com/docs
+copyright: Onitok / Prototypowanie.pl — Zero-Trust AI Infrastructure
+
+theme:
+  name: material
+  language: pl
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Tryb jasny
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Tryb ciemny
+
+nav:
+  - Start: index.md
+  - Szybki start (15 min): quickstart.md
+  - Routery i DNS: dns-routers.md
+  - Certyfikaty TLS i CA: tls-ca.md
+  - Porty Ingress (443 / 8443): ingress-ports.md
+  - Onitok CLI: cli.md
+  - Standardy i bezpieczeństwo: standards.md
+
+plugins:
+  - search
+
+exclude_docs: |
+  README.md
