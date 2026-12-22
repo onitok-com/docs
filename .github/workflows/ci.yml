@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate shell scripts syntax
+        run: |
+          find . -maxdepth 4 -type f -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -r -n1 bash -n
+      - name: Validate JSON and YAML files
+        run: |
+          python3 -c '
+          import json, pathlib, yaml
+          class ComposeLoader(yaml.SafeLoader):
+              pass
+          for tag in ("!reset", "!override"):
+              ComposeLoader.add_constructor(tag, lambda l, n: l.construct_sequence(n) if isinstance(n, yaml.SequenceNode) else l.construct_mapping(n) if isinstance(n, yaml.MappingNode) else l.construct_scalar(n))
+          for p in pathlib.Path(".").rglob("*.json"):
+              if ".git" in p.parts: continue
+              json.loads(p.read_text(encoding="utf-8"))
+              print("JSON OK:", p)
+          for p in list(pathlib.Path(".").rglob("*.yml")) + list(pathlib.Path(".").rglob("*.yaml")):
+              if ".git" in p.parts: continue
+              yaml.load(p.read_text(encoding="utf-8"), Loader=ComposeLoader)
+              print("YAML OK:", p)
+          '
+      - name: Validate Python syntax if present
+        run: |
+          python3 -c '
+          import pathlib, py_compile
+          for p in pathlib.Path(".").rglob("*.py"):
+              if ".git" in p.parts: continue
+              py_compile.compile(str(p), doraise=True)
+              print("PY OK:", p)
+          '
