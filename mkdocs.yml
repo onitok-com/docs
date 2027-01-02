@@ -10,6 +10,7 @@ theme:
   name: material
   custom_dir: overrides
   language: pl
+  font: false
   features:
     - navigation.sections
     - navigation.top
