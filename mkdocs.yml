@@ -8,6 +8,7 @@ copyright: Onitok / Prototypowanie.pl — Zero-Trust AI Infrastructure
 
 theme:
   name: material
+  custom_dir: overrides
   language: pl
   features:
     - navigation.sections
