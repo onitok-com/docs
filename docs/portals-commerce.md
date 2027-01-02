@@ -51,3 +51,16 @@ Publiczna witryna ofertowa oraz panel administracyjny Studio NL → DSL:
 - Bez sesji endpointy `releases`, `download`, `tokens/*`, `downloads` zwracają `HTTP 401`.
 - Generowanie **15-minutowych tokenów Bearer CLI** do bezpiecznego pobrania paczki przez `curl` na serwerze docelowym.
 - Pełny audyt pobrań w SQLite; binaria `.deb` (`onitok-infra_0.2.1_all.deb`) przechowywane są poza webrootem w `onitok-get-private/releases/`.
+
+## Ujednolicona stopka ekosystemu i widget `PortalMenu`
+
+Wszystkie portale `@onitok-com` wdrażają dwuwarstwowy standard nawigacji międzyportalowej:
+
+1. **Statyczna stopka `<footer class="onitok-portal-footer">`** — działa również offline i zawiera 4 grupy linków: portale `onitok.com`, ekosystem `onitok.net`, infrastrukturę i tożsamość (`PersonAuth SSO`, katalog `https://personauth.com/api/v1/portal/menu`, `semcod/portalhub`, `semcod/portalmenu`) oraz dokumenty prawne i kontakt.
+2. **Osadzony widget `semcod/portalmenu` v0.3.0** (pinowany na niezmiennym commicie CDN `9edbccfa3a311e5256540c6ff184ab5e3ac38edd`):
+   ```html
+   <script src="https://cdn.jsdelivr.net/gh/semcod/portalmenu@9edbccfa3a311e5256540c6ff184ab5e3ac38edd/portalmenu.js"
+           data-portalmenu data-title="PortalHub • PersonAuth" defer></script>
+   ```
+   Widget pobiera na żywo katalog `wellmanifest.portal/menu/v1` z `https://personauth.com/api/v1/portal/menu` (`CORS *`, `credentials: 'omit'`) w izolowanym Shadow DOM jako wyszukiwalną szufladę **PortalHub • PersonAuth**.
+

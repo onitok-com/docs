@@ -63,6 +63,7 @@
 | **`api.prototypowanie.pl`** | `onitok-com`, `pay` | Centralny cennik (`api.php?op=offers/channel&channel=pay-onitok-com`), widget `client/live-prices.js`, geo-routing kanału `pay-onitok-com` oraz bramki PSP (Stripe, Przelewy24, PayU, Tpay) |
 | **`subactor.com` & `ifuri-validator-agent[bot]`** | Wszystkie repozytoria z profilem publikacji | Właściciel runtime (`runtimeOwner: subactor`) oraz niezależna walidacja i scalanie PR (`run-local-direct-pr.sh`) |
 | **`wellmanifest/*`** | Cały ekosystem | Normatywne standardy SSOT, governance, HostGuard, Plesk, Data Plane, Auth/Authority, Legal/Product/SaaS — zob. [Standardy i bezpieczeństwo](standards.md) |
+| **`semcod/portalmenu` & `semcod/portalhub`** | Wszystkie portale webowe (`onitok.com`, `admin`, `user`, `pay`, `get`, `docs`, `onitok.net`, `nano`/`pi`/`orin`) | Wspólny widget `portalmenu@9edbccfa3a311e5256540c6ff184ab5e3ac38edd` pobierający `wellmanifest.portal/menu/v1` z `https://personauth.com/api/v1/portal/menu` oraz lokalny inwentarz `PortalHub` (`GET /api/menu` w sieci LAN) |
 | **OnMyKey** | `get-onitok-net` | Zgodność instalatora Onitok NANO 0.6.1 z profilami i sejfem (`upstream/`) |
 
 ## Zależności uruchomieniowe i narzędzia budowania

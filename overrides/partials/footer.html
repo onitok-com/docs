@@ -1,0 +1,104 @@
+{#-
+  Custom footer override extending MkDocs Material with the standardized
+  onitok-portal-footer and pinned semcod/portalmenu widget.
+-#}
+<footer class="md-footer">
+  {% if "navigation.footer" in features %}
+    {% if page.previous_page or page.next_page %}
+      {% if page.meta and page.meta.hide %}
+        {% set hidden = "hidden" if "footer" in page.meta.hide %}
+      {% endif %}
+      <nav class="md-footer__inner md-grid" aria-label="{{ lang.t('footer') }}" {{ hidden }}>
+        {% if page.previous_page %}
+          {% set direction = lang.t("footer.previous") %}
+          <a href="{{ page.previous_page.url | url }}" class="md-footer__link md-footer__link--prev" aria-label="{{ direction }}: {{ page.previous_page.title | e }}">
+            <div class="md-footer__button md-icon">
+              {% set icon = config.theme.icon.previous or "material/arrow-left" %}
+              {% include ".icons/" ~ icon ~ ".svg" %}
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                {{ direction }}
+              </span>
+              <div class="md-ellipsis">
+                {{ page.previous_page.title }}
+              </div>
+            </div>
+          </a>
+        {% endif %}
+        {% if page.next_page %}
+          {% set direction = lang.t("footer.next") %}
+          <a href="{{ page.next_page.url | url }}" class="md-footer__link md-footer__link--next" aria-label="{{ direction }}: {{ page.next_page.title | e }}">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                {{ direction }}
+              </span>
+              <div class="md-ellipsis">
+                {{ page.next_page.title }}
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              {% set icon = config.theme.icon.next or "material/arrow-right" %}
+              {% include ".icons/" ~ icon ~ ".svg" %}
+            </div>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
+  <style>
+    .onitok-portal-footer { padding: 1.25rem 0.8rem 1rem; border-top: 1px solid var(--md-default-fg-color--lightest); color: var(--md-default-fg-color--light); font-size: 0.72rem; }
+    .onitok-foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem 1.5rem; }
+    .onitok-foot-group { display: flex; flex-direction: column; gap: 0.25rem; }
+    .onitok-foot-group strong { color: var(--md-default-fg-color); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.15rem; }
+    .onitok-foot-group a { color: var(--md-default-fg-color--light); text-decoration: none; }
+    .onitok-foot-group a:hover { color: var(--md-typeset-a-color); text-decoration: underline; }
+  </style>
+  <div class="onitok-portal-footer md-grid">
+    <div class="onitok-foot-grid">
+      <div class="onitok-foot-group">
+        <strong>Portale onitok.com</strong>
+        <a href="https://onitok.com/">onitok.com</a>
+        <a href="https://admin.onitok.com/">admin.onitok.com</a>
+        <a href="https://user.onitok.com/">user.onitok.com</a>
+        <a href="https://pay.onitok.com/">pay.onitok.com</a>
+        <a href="https://get.onitok.com/">get.onitok.com</a>
+        <a href="https://docs.onitok.com/">docs.onitok.com</a>
+      </div>
+      <div class="onitok-foot-group">
+        <strong>Ekosystem onitok.net</strong>
+        <a href="https://onitok.net/">onitok.net</a>
+        <a href="https://nano.onitok.net/">nano.onitok.net</a>
+        <a href="https://pi.onitok.net/">pi.onitok.net</a>
+        <a href="https://orin.onitok.net/">orin.onitok.net</a>
+        <a href="https://get.onitok.net/">get.onitok.net</a>
+        <a href="https://docs.onitok.net/">docs.onitok.net</a>
+        <a href="https://nas.onitok.net/">nas.onitok.net</a>
+      </div>
+      <div class="onitok-foot-group">
+        <strong>Infrastruktura i tożsamość</strong>
+        <a href="https://personauth.com/" target="_blank" rel="noopener">PersonAuth SSO</a>
+        <a href="https://personauth.com/api/v1/portal/menu" target="_blank" rel="noopener">Katalog portali PersonAuth</a>
+        <a href="https://github.com/semcod/portalhub" target="_blank" rel="noopener">PortalHub</a>
+        <a href="https://github.com/semcod/portalmenu" target="_blank" rel="noopener">PortalMenu</a>
+      </div>
+      <div class="onitok-foot-group">
+        <strong>Prawne i kontakt</strong>
+        <a href="https://onitok.com/legal/terms.html">Regulamin</a>
+        <a href="https://onitok.com/legal/privacy.html">RODO</a>
+        <a href="https://onitok.com/legal/dpa.html">DPA</a>
+        <a href="https://onitok.com/legal/sla.html">SLA</a>
+        <a href="mailto:info@prototypowanie.pl">info@prototypowanie.pl</a>
+      </div>
+    </div>
+  </div>
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      {% include "partials/copyright.html" %}
+      {% if config.extra.social %}
+        {% include "partials/social.html" %}
+      {% endif %}
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/gh/semcod/portalmenu@9edbccfa3a311e5256540c6ff184ab5e3ac38edd/portalmenu.js" data-portalmenu data-title="PortalHub • PersonAuth" defer></script>
