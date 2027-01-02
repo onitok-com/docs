@@ -1,6 +1,6 @@
 site_name: Onitok Docs
 site_url: https://docs.onitok.com/
-site_description: Dokumentacja wdrożeniowa Onitok Local Box — tożsamość Zero-Trust, kustodia sekretów i brama MCP za routerem firmy
+site_description: Dokumentacja architektury, zależności, wdrożenia i operacji całego ekosystemu Onitok (onitok.com, Local Box, CLI, net-twin oraz sprzęt i mesh onitok.net)
 site_author: Onitok
 repo_url: https://github.com/onitok-com/docs
 repo_name: onitok-com/docs
@@ -33,11 +33,16 @@ theme:
 
 nav:
   - Start: index.md
+  - Ekosystem i repozytoria: ecosystem.md
+  - Architektura i zależności: dependencies.md
+  - Portale onitok.com i oferta: portals-commerce.md
   - Szybki start (15 min): quickstart.md
   - Routery i DNS: dns-routers.md
   - Certyfikaty TLS i CA: tls-ca.md
   - Porty Ingress (443 / 8443): ingress-ports.md
   - Onitok CLI: cli.md
+  - Sprzęt i ekosystem onitok.net: hardware-onitok-net.md
+  - Wdrożenie Plesk i testy E2E: deployment-plesk.md
   - Standardy i bezpieczeństwo: standards.md
 
 plugins:

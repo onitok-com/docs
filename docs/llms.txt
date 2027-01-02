@@ -1,13 +1,32 @@
 # Onitok Docs (https://docs.onitok.com/)
-> Lokalna infrastruktura Zero-Trust dla autonomicznych agentów AI (PersonAuth + Lockerless + SubAuth).
+> Lokalna infrastruktura Zero-Trust dla autonomicznych agentów AI (PersonAuth + Lockerless + SubAuth) oraz ekosystem sprzętowy i mesh onitok.net.
 
-- https://docs.onitok.com/quickstart/ — 15-minute setup behind corporate router
+## Dokumentacja (docs.onitok.com)
+- https://docs.onitok.com/ — Architektura warstwowa ekosystemu @onitok-com
+- https://docs.onitok.com/ecosystem/ — Pełny katalog 29 repozytoriów i modułów @onitok-com
+- https://docs.onitok.com/dependencies/ — Zależności wewnętrzne, zewnętrzne (ADOPT) i narzędzia budowania
+- https://docs.onitok.com/portals-commerce/ — Portale onitok.com, admin, user, pay, get oraz oferta (One, Multi Mesh, sprzęt)
+- https://docs.onitok.com/quickstart/ — 15-minute setup (onitok-infra_0.2.1_all.deb or source) behind corporate router
 - https://docs.onitok.com/dns-routers/ — MikroTik, UniFi, Windows AD DNS, .internal vs .local, AAAA NOERROR
 - https://docs.onitok.com/tls-ca/ — Let's Encrypt DNS-01 and Local CA cross-OS installation
 - https://docs.onitok.com/ingress-ports/ — Port 443 vs 8443 OIDC issuer propagation
-- https://docs.onitok.com/cli/ — onitok CLI (init, doctor, tenant, cert export, line)
+- https://docs.onitok.com/cli/ — onitok CLI (init, doctor, hostguard check, tenant, cert export, discover, line)
+- https://docs.onitok.com/hardware-onitok-net/ — nano/pi/orin.onitok.net, esp32-p4, esphome, pi, host, android, ios, web-mesh, build, release
+- https://docs.onitok.com/deployment-plesk/ — Plesk vhost topology, safe rsync/permissions, publish commands, net-twin E2E
 - https://docs.onitok.com/standards/ — Adopted wellmanifest/* standards mapping
-- https://onitok.com/ — Public B2B commercial offer & legal pages
-- https://user.onitok.com/ — PersonAuth customer portal & B2B orders
-- https://pay.onitok.com/ — Geo-routed payment portal (pay-onitok-com)
-- https://get.onitok.com/ — Authenticated .deb infrastructure download portal
+
+## Usługi produkcyjne *.onitok.com
+- https://onitok.com/ — Public B2B commercial offer (dsllm.onitok-page/2) & legal pages
+- https://admin.onitok.com/ — Admin Studio NL -> DSL (PersonAuth + OQLLM/TellMesh)
+- https://user.onitok.com/ — PersonAuth customer portal, B2B VAT & orders
+- https://pay.onitok.com/ — Auth-only geo-routed payment portal (pay-onitok-com)
+- https://get.onitok.com/ — Authenticated .deb infrastructure download portal (onitok-infra 0.2.1)
+
+## Usługi i węzły *.onitok.net
+- https://onitok.net/ — PageVM, SVGDoc & DSLLM configurator + /mesh/ WebRTC/OPFS
+- https://nano.onitok.net/ — Onitok NANO hardware node (ESP32, 300 PLN net)
+- https://pi.onitok.net/ — Onitok PI hardware node (Raspberry Pi, 900 PLN net)
+- https://orin.onitok.net/ — Onitok ORIN hardware node (Jetson Orin, 2900 PLN net)
+- https://get.onitok.net/ — Browser installer Onitok NANO 0.6.1 (/p4/, /biuro/)
+- https://docs.onitok.net/ — Offline single-HTML device guide
+- https://nas.onitok.net/ — Browser shortcut for local NAS HTTPS origin
