@@ -31,7 +31,7 @@
 
 Wszystkie skrypty `deploy/publish-plesk.sh` muszą przestrzegać następujących reguł:
 
-- **`rsync` bez nadpisywania właściciela:** zawsze używać `-rlvz --no-owner --no-group --omit-dir-times --delete` (chroni grupę `psaserv` katalogów głównych vhostów przed `403 Forbidden`).
+- **`rsync` bez nadpisywania właściciela i bez kasowania `.php-*`:** zawsze używać `-rlvz --no-owner --no-group --omit-dir-times --delete --exclude='.php-ini' --exclude='.php-version'` (chroni grupę `psaserv` katalogów głównych vhostów przed `403 Forbidden` i zachowuje konfigurację PHP Plesk; dla `onitok.net/httpdocs/` stosowany jest bezpieczny sync bez `--delete`).
 - **Właściciele i uprawnienia (`onitok.com`):**
   - Katalogi vhostów (`httpdocs`, `admin.onitok.com`, `docs.onitok.com`, `user.onitok.com`, `pay.onitok.com`, `get.onitok.com`): `onitok.com_iph20yrpw5o:psaserv`, `chmod 750`.
   - Pliki publiczne i biblioteki: `onitok.com_iph20yrpw5o:psacln`, pliki `644`, podkatalogi `755` (wykluczyć `.php-ini`, `.php-version`).
@@ -49,7 +49,8 @@ Wszystkie skrypty `deploy/publish-plesk.sh` muszą przestrzegać następujących
 | `onitok-com/user` | `make validate && make test` | `make publish` (weryfikuje `healthz`, `catalog`, `company/lookup`, redirect OIDC) |
 | `onitok-com/pay` | `make validate && make test` | `make publish` (weryfikuje bramkę `401`, `healthz`, `openapi`, redirect OIDC) |
 | `onitok-com/get` | `make validate && make test` | `make publish` (synchronizuje `.deb` z `local-box/dist/`, weryfikuje `401` i `healthz`) |
-| `nano`/`pi`/`orin-onitok-net` | weryfikacja statycznych plików | `bash deploy/publish-plesk.sh` |
+| `nano`/`pi`/`orin-onitok-net` | weryfikacja statycznych plików | `bash deploy/publish-plesk.sh` (z `--exclude='.php-ini' --exclude='.php-version'` i `chmod 755` na podkatalogach) |
+| `onitok-com/onitok-net` | `node --check`, `node --test`, `python3 -m unittest` | `bash deploy/publish-plesk.sh` (bezpieczny sync powłoki bez `--delete`, zachowujący WASM/ONNX/`/mesh/`) |
 
 Kolejność przy równoczesnej publikacji `onitok-com` i `docs`: najpierw `onitok-com/onitok-com`, następnie `onitok-com/docs` (oba skrypty poprawnie zachowują właściciela `onitok.com_iph20yrpw5o:psaserv` na `docs.onitok.com`).
 
