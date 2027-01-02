@@ -56,11 +56,27 @@ Publiczna witryna ofertowa oraz panel administracyjny Studio NL → DSL:
 
 Wszystkie portale `@onitok-com` wdrażają dwuwarstwowy standard nawigacji międzyportalowej:
 
-1. **Statyczna stopka `<footer class="onitok-portal-footer">`** — działa również offline i zawiera 4 grupy linków: portale `onitok.com`, ekosystem `onitok.net`, infrastrukturę i tożsamość (`PersonAuth SSO`, katalog `https://personauth.com/api/v1/portal/menu`, `semcod/portalhub`, `semcod/portalmenu`) oraz dokumenty prawne i kontakt.
+1. **Statyczna stopka `<footer class="onitok-portal-footer">`** — działa również offline i zawiera 4 grupy linków: portale `onitok.com` (w tym `https://status.onitok.com/`), ekosystem `onitok.net` (w tym `https://status.onitok.net/`), infrastrukturę i tożsamość (`PersonAuth SSO`, katalog `https://personauth.com/api/v1/portal/menu`, `https://status.personauth.com/`, `semcod/portalhub`, `semcod/portalmenu`) oraz dokumenty prawne i kontakt.
 2. **Osadzony widget `semcod/portalmenu` v0.3.0** (pinowany na niezmiennym commicie CDN `9edbccfa3a311e5256540c6ff184ab5e3ac38edd`):
    ```html
    <script src="https://cdn.jsdelivr.net/gh/semcod/portalmenu@9edbccfa3a311e5256540c6ff184ab5e3ac38edd/portalmenu.js"
            data-portalmenu data-title="PortalHub • PersonAuth" defer></script>
    ```
    Widget pobiera na żywo katalog `wellmanifest.portal/menu/v1` z `https://personauth.com/api/v1/portal/menu` (`CORS *`, `credentials: 'omit'`) w izolowanym Shadow DOM jako wyszukiwalną szufladę **PortalHub • PersonAuth**.
+
+## Portale `status.*`, utwardzenie CSP/HSTS i alerty incydentów (Anonflow)
+
+- **4 publiczne portale statusowe (`wellmanifest.status/public-portal/v1`):**
+  - `https://status.onitok.com/` (`onitok-com/onitok-com`)
+  - `https://status.onitok.net/` (`onitok-com/onitok-net`)
+  - `https://status.personauth.com/` (`personauth/personauth-com`)
+  - `https://status.anonflow.com/` (`anonflow-com/anonflow-handoff`)
+  - Każdy portal działa ze stałą, odporną na SSRF allowlistą (wyłącznie `GET` po HTTPS), wystawia `/health.php` oraz `/status.json`, liczy deterministyczny SHA-256 `release_fingerprint` i posiada certyfikat Let's Encrypt z dokładnym SAN.
+- **Standard nagłówków bezpieczeństwa:**
+  - Bezwarunkowy `Strict-Transport-Security: max-age=31536000` (również na endpointach JSON i za reverse proxy Plesk nginx), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` oraz usunięty nagłówek `X-Powered-By`.
+  - Aplikacje PHP (`onitok.com`, `admin.onitok.com`, `user.onitok.com`, `pay.onitok.com`, `get.onitok.com`, `pay.personauth.com`) używają generowanego per-request nonce CSP w `script-src` bez `'unsafe-inline'`.
+  - Statyczne portale `onitok.net` (`onitok.net`, `nano/pi/orin.onitok.net`) działają bez `'unsafe-inline'` w `script-src` (z zachowanym `'wasm-unsafe-eval'` wyłącznie tam, gdzie uruchamiany jest WASM/PageVM).
+  - Dokumentacje MkDocs (`docs.onitok.com`, `docs.personauth.com`) używają dokładnych hashy SHA-256 dla skryptów inline oraz `font: false` (brak zewnętrznych zapytań do Google Fonts).
+- **Ciągłe monitorowanie i alerty bez sekretów:**
+  - `wellmanifest/status/standard/public_portal_scaffold.py --watch-health` okresowo odpytuje wszystkie 4 portale `https://status.*/health.php` (kod wyjścia `0` = zdrowe, `2` = incydent) i w razie degradacji generuje pozbawiony sekretów payload `anonflow.interaction/v2` (`purpose: tellmesh`, `authority: false`) dla `anonflow-com`.
 
