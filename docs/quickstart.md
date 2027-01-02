@@ -2,10 +2,12 @@
 
 ## Opcja A: Instalacja z paczki `.deb` (zalecana na Debian / Ubuntu)
 
-1. **Pobierz `onitok-infra_*.deb` po zalogowaniu PersonAuth** z [get.onitok.com](https://get.onitok.com/) (na PC lub bezpośrednio przez token CLI na serwerze).
+Aktualne wydanie w `local-box/dist/releases.json`: **`onitok-infra_0.2.1_all.deb`** (wymagania minimalne: Linux `x86_64`/`arm64`, Python 3.10+, Docker Compose v2).
+
+1. **Pobierz `onitok-infra_0.2.1_all.deb` po zalogowaniu PersonAuth** z [get.onitok.com](https://get.onitok.com/) (na PC lub bezpośrednio przez 15-minutowy token Bearer CLI na serwerze).
 2. **Zainstaluj i zainicjuj infrastrukturę oraz `wellmanifest/hostguard`:**
    ```bash
-   sudo apt-get install -y ./onitok-infra_0.2.0_all.deb
+   sudo apt-get install -y ./onitok-infra_0.2.1_all.deb
    sudo onitok init --dir /opt/onitok/local-box \
      --domain onitok.internal --tenant firma-xyz \
      --smtp-host mail.firma.pl --smtp-port 587 --smtp-encryption starttls
@@ -32,3 +34,13 @@
    make up
    ```
 4. **Skonfiguruj wildcard DNS na routerze / AD** (`*.onitok.internal -> 192.168.1.50`) i opcjonalnie rozprowadź certyfikat CA poleceniem `onitok cert export`.
+
+## Opcjonalnie: wykrycie urządzeń w LAN i szyfrowane profile
+
+- **Skanowanie urządzeń Onitok / HeyESP w lokalnej sieci LAN:**
+  ```bash
+  onitok discover --probe-http
+  ```
+  Więcej opcji (w tym powiadomienia TellMesh Web Push): [Onitok CLI](cli.md).
+- **Lokalne profile `profile-bridge` (`0.8.0-dev`):** repozytorium `onitok-com/profile-bridge` dostarcza szyfrowany interfejs profili i lokalny adapter do `onitok` CLI (wymaga Node.js 22+; odmawia nadpisania istniejącego pliku `.env`).
+- **Urządzenia sprzętowe i instalator przeglądarkowy:** zobacz [Sprzęt i ekosystem `onitok.net`](hardware-onitok-net.md).
